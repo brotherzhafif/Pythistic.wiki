@@ -1,55 +1,59 @@
-
 ## Usage Example
-
-Here’s an example on how to use Pythistic to create a frequency table and calculate basic statistics:
+Here’s an example of how to use Pythistic to create a frequency table and calculate basic statistics:
 
 ```python
-# Importing the necessary modules
+# EXAMPLE PROGRAM
 import FrequencyTable as ft
 import pandas as pd
-import tabulate
+import tabulate as tabulate
 
 # Raw Data
-dataset = (
-    58, 67, 45, 89, 72, 60, 76, 93, 
-    55, 48, 62, 85, 79, 56, 41, 90, 
-    77, 54, 68, 82, 46, 73, 57, 92, 
-    81, 53, 66, 74, 64, 52, 91, 78, 
-    49, 87, 88, 50, 69, 84, 43, 65, 
-    83, 70, 44, 61, 75, 80, 71, 63, 47, 51
-)
+dataset = (1, 1, 1, 4, 6, 7, 3, 6, 7, 1, 2, 2, 5, 3, 1, 8, 3, 2)
 
-# Creating a FrequencyTable object
+# Initiate Object From The Raw Data
 data = ft.FrequencyTable(dataset)
 
-# Populating the frequency table
-data.PopulateGrouped()
+# Processing Raw Data to Frequency Grouped Frequency Table
+data.PopulateGrouped()  # Grouped Data
+data.PopulateSimple()    # Simple Data
 
-# Using pandas to transform the processed data into a DataFrame
-df = pd.DataFrame(
-    {
-        "Class Interval" : data.final.ranges,
-        "Class Limit" : data.final.limit,
-        "Frequency" : data.final.frequency,
-        "Midpoint" : data.final.midpoint,
-        
-        "C <" : data.final.bottom_limit,
-        "CF <" : data.final.bottom_cumulative_frequency,
-        "C >" : data.final.top_limit,
-        "CF >" : data.final.top_cumulative_frequency,
-        "Relative Frequency" : data.final.percentage_relative_frequency
-    }
-)
+# Transform The Data To A Frequency Table
+# Initiating The Data Using Pandas
+# Grouped Populated Data
+dfg = pd.DataFrame({
+    "Class Interval": data.grouped.ranges,
+    "Class Limit": data.grouped.limit,
+    "Frequency": data.grouped.frequency,
+    "Midpoint": data.grouped.midpoint,
+    "C <": data.grouped.bottom_limit,
+    "CF <": data.grouped.bottom_cumulative_frequency,
+    "C >": data.grouped.top_limit,
+    "CF >": data.grouped.top_cumulative_frequency,
+    "Relative Frequency": data.grouped.percentage_relative_frequency
+})
 
-# Converting the pandas DataFrame to a pretty-printed table using tabulate
-table = tabulate.tabulate(df, headers='keys', tablefmt='pipe')
+# Simple Populated Data
+dfs = pd.DataFrame({
+    "Class": data.simple.classval,
+    "Frequency": data.simple.frequency,
+    "C <": data.simple.bottom_limit,
+    "CF <": data.simple.bottom_cumulative_frequency,
+    "C >": data.simple.top_limit,
+    "CF >": data.simple.top_cumulative_frequency,
+    "Relative Frequency": data.simple.percentage_relative_frequency
+})
 
-# Output the frequency table
-print(table)
+# Converting Pandas Data Into Tabulate
+tablesimple = tabulate.tabulate(dfs, headers='keys', tablefmt='pipe')
+tablegrouped = tabulate.tabulate(dfg, headers='keys', tablefmt='pipe')
 
+# Print Output Data
+print(tablesimple)
+print()
+print(tablegrouped)
 ```
 
-This script generates the **grouped** frequency table and calculates the median of the dataset. It also uses the `tabulate` library to display the data in a clean format.
+This script generates both **grouped** and **simple** frequency tables and displays the data in a clean format using the `tabulate` library.
 
 ---
 
@@ -58,17 +62,19 @@ This script generates the **grouped** frequency table and calculates the median 
 ### FrequencyTable Class
 
 #### `__init__(dataset)`
-- **Input**: `dataset` - A sorted list of numerical data.
+- **Input**: `dataset` - A sorted list or array of numerical data.
 - **Output**: Initializes attributes such as mean, median, variance, standard deviation, skewness, and kurtosis from the dataset.
 
 #### `PopulateSimple()`
-- **Function**: Populates the **simple** frequency table without grouping the data into classes. Useful for small datasets where grouping is unnecessary.
+- **Function**: Populates the **simple** frequency table without grouping the data into classes. This method is useful for small datasets where grouping is unnecessary.
 
 #### `PopulateGrouped()`
-- **Function**: Populates the **grouped** frequency table by organizing the data into classes and ranges. This method calculates the class intervals, limits, frequencies, cumulative frequencies, and relative frequencies.
+- **Function**: Populates the **grouped** frequency table by organizing the data into classes and ranges. This method calculates class intervals, limits, frequencies, cumulative frequencies, and relative frequencies.
 
 #### `find_frequency(bot, top)`
-- **Input**: `bot` - The lower limit of the range, `top` - The upper limit of the range.
+- **Input**: 
+  - `bot` - The lower limit of the range. 
+  - `top` - The upper limit of the range.
 - **Output**: Returns the frequency count of values within the specified range in the dataset.
 
 ---
@@ -77,14 +83,14 @@ This script generates the **grouped** frequency table and calculates the median 
 
 Pythistic automatically calculates the following descriptive statistics:
 
-- **mean**: The average value of the dataset.
-- **median**: The middle value in the dataset.
-- **mode**: The most frequent value.
-- **range**: The difference between the maximum and minimum values.
-- **variance**: A measure of how spread out the data is.
-- **deviation**: The square root of the variance (standard deviation).
-- **skewness**: A measure of the asymmetry of the dataset.
-- **kurtosis**: A measure of whether the data is heavy-tailed or light-tailed.
+- **Mean**: The average value of the dataset.
+- **Median**: The middle value in the dataset.
+- **Mode**: The most frequently occurring value.
+- **Range**: The difference between the maximum and minimum values.
+- **Variance**: A measure of how spread out the data is.
+- **Standard Deviation**: The square root of the variance.
+- **Skewness**: A measure of the asymmetry of the dataset.
+- **Kurtosis**: A measure of whether the data is heavy-tailed or light-tailed.
 
 ---
 
@@ -92,22 +98,33 @@ Pythistic automatically calculates the following descriptive statistics:
 
 ### Raw Data Needed for Frequency Table
 
-- **dataset**: The sorted dataset from your `main.py` input.
-- **amount**: The length or amount of data.
-- **lowest**: The minimum dataset value.
-- **highest**: The maximum dataset value.
-- **classes**: The number of dataset classes.
-- **interval**: The interval for each frequency.
-- **base**: The bottom data start point of the frequency table.
-- **top**: The top data stop point of the frequency table.
+- **dataset**: The sorted dataset from your input.
+- **amount**: The length or count of data entries.
+- **lowest**: The minimum value in the dataset.
+- **highest**: The maximum value in the dataset.
+- **classes**: The number of classes determined for the dataset.
+- **interval**: The interval width for each frequency class.
+- **base**: The starting point of the frequency table.
+- **top**: The endpoint of the frequency table.
 
-### Processed Grouped Frequency Table Data
+### Processed Frequency Table Data
 
-- **data.bottom**: The lowest value of each dataset class.
-- **data.top**: The highest value of each dataset class.
-- **data.bottom_limit**: The bottom limit of each class.
-- **data.top_limit**: The top limit of each class.
-- **data.midpoint**: The midpoint of each class.
-- **data.frequency**: The frequency for each dataset class.
-- **data.range**: A combination of `data.top` and `data.bottom` showing the frequency range.
-- **data.limit**: The bottom and top limit of the data range.
+You can access processed frequency table data through either `FrequencyTable.simple` or `FrequencyTable.grouped`.
+
+#### Common Variables for Both Simple and Grouped Frequency Tables
+
+- **classval**: The class values for single and simple frequency tables.
+- **frequency**: The frequency count for each dataset class.
+- **bottom_limit**: The lower limit of each class. 
+- **top_limit**: The upper limit of each class.
+- **bottom_cumulative_frequency**: The cumulative frequency from the bottom.
+- **top_cumulative_frequency**: The cumulative frequency from the top.
+- **relative_frequency**: The relative frequency for each class.
+
+#### Variables Exclusive to the Grouped Frequency Table
+
+- **bottom**: The lowest value of each dataset class. 
+- **top**: The highest value of each dataset class.
+- **midpoint**: The midpoint of each class.
+- **ranges**: A combination of `top` and `bottom` showing the frequency range (for grouped data).
+- **limit**: The bottom and top limit of the data range (for grouped data).
