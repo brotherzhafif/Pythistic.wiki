@@ -1,3 +1,4 @@
+
 ## Usage Example
 
 Here’s an example on how to use Pythistic to create a frequency table and calculate basic statistics:
@@ -22,7 +23,7 @@ dataset = (
 data = ft.FrequencyTable(dataset)
 
 # Populating the frequency table
-data.Populate()
+data.PopulateGrouped()
 
 # Using pandas to transform the processed data into a DataFrame
 df = pd.DataFrame(
@@ -46,11 +47,9 @@ table = tabulate.tabulate(df, headers='keys', tablefmt='pipe')
 # Output the frequency table
 print(table)
 
-# Print out the median of the dataset
-print(f"Median: {data.median}")
 ```
 
-This script generates the frequency table and calculates the median of the dataset. It also uses the `tabulate` library to display the data in a clean format.
+This script generates the **grouped** frequency table and calculates the median of the dataset. It also uses the `tabulate` library to display the data in a clean format.
 
 ---
 
@@ -62,8 +61,11 @@ This script generates the frequency table and calculates the median of the datas
 - **Input**: `dataset` - A sorted list of numerical data.
 - **Output**: Initializes attributes such as mean, median, variance, standard deviation, skewness, and kurtosis from the dataset.
 
-#### `Populate()`
-- **Function**: Populates the frequency table for the dataset by calculating the class intervals, limits, frequencies, cumulative frequencies, and relative frequencies.
+#### `PopulateSimple()`
+- **Function**: Populates the **simple** frequency table without grouping the data into classes. Useful for small datasets where grouping is unnecessary.
+
+#### `PopulateGrouped()`
+- **Function**: Populates the **grouped** frequency table by organizing the data into classes and ranges. This method calculates the class intervals, limits, frequencies, cumulative frequencies, and relative frequencies.
 
 #### `find_frequency(bot, top)`
 - **Input**: `bot` - The lower limit of the range, `top` - The upper limit of the range.
@@ -75,14 +77,14 @@ This script generates the frequency table and calculates the median of the datas
 
 Pythistic automatically calculates the following descriptive statistics:
 
-- **Mean**: The average value of the dataset.
-- **Median**: The middle value in the dataset.
-- **Mode**: The most frequent value.
-- **Range**: The difference between the maximum and minimum values.
-- **Variance**: A measure of how spread out the data is.
-- **Standard Deviation**: The square root of the variance.
-- **Skewness**: A measure of the asymmetry of the dataset.
-- **Kurtosis**: A measure of whether the data is heavy-tailed or light-tailed.
+- **mean**: The average value of the dataset.
+- **median**: The middle value in the dataset.
+- **mode**: The most frequent value.
+- **range**: The difference between the maximum and minimum values.
+- **variance**: A measure of how spread out the data is.
+- **deviation**: The square root of the variance (standard deviation).
+- **skewness**: A measure of the asymmetry of the dataset.
+- **kurtosis**: A measure of whether the data is heavy-tailed or light-tailed.
 
 ---
 
@@ -90,17 +92,16 @@ Pythistic automatically calculates the following descriptive statistics:
 
 ### Raw Data Needed for Frequency Table
 
-- **dataset**: The sorted dataset from your main.py input.
+- **dataset**: The sorted dataset from your `main.py` input.
 - **amount**: The length or amount of data.
 - **lowest**: The minimum dataset value.
 - **highest**: The maximum dataset value.
-- **range**: The total range of all dataset values.
 - **classes**: The number of dataset classes.
 - **interval**: The interval for each frequency.
 - **base**: The bottom data start point of the frequency table.
 - **top**: The top data stop point of the frequency table.
 
-### Processed Frequency Table Data
+### Processed Grouped Frequency Table Data
 
 - **data.bottom**: The lowest value of each dataset class.
 - **data.top**: The highest value of each dataset class.
@@ -110,4 +111,3 @@ Pythistic automatically calculates the following descriptive statistics:
 - **data.frequency**: The frequency for each dataset class.
 - **data.range**: A combination of `data.top` and `data.bottom` showing the frequency range.
 - **data.limit**: The bottom and top limit of the data range.
-```
