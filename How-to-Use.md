@@ -71,7 +71,7 @@ This script generates the frequency table and calculates the median of the datas
 
 ---
 
-## Descriptive Statistics
+## Descriptive Statistics Variables
 
 Pythistic automatically calculates the following descriptive statistics:
 
@@ -84,6 +84,30 @@ Pythistic automatically calculates the following descriptive statistics:
 - **Skewness**: A measure of the asymmetry of the dataset.
 - **Kurtosis**: A measure of whether the data is heavy-tailed or light-tailed.
 
-You can access these statistics as attributes of the `FrequencyTable` object.
-
 ---
+
+## Additional Variables
+
+### Raw Data Needed for Frequency Table
+
+- **dataset**: The sorted dataset from your main.py input.
+- **amount**: The length or amount of data.
+- **lowest**: The minimum dataset value.
+- **highest**: The maximum dataset value.
+- **range**: The total range of all dataset values.
+- **classes**: The number of dataset classes.
+- **interval**: The interval for each frequency.
+- **base**: The bottom data start point of the frequency table.
+- **top**: The top data stop point of the frequency table.
+
+### Processed Frequency Table Data
+
+- **data.bottom**: The lowest value of each dataset class.
+- **data.top**: The highest value of each dataset class.
+- **data.bottom_limit**: The bottom limit of each class.
+- **data.top_limit**: The top limit of each class.
+- **data.midpoint**: The midpoint of each class.
+- **data.frequency**: The frequency for each dataset class.
+- **data.range**: A combination of `data.top` and `data.bottom` showing the frequency range.
+- **data.limit**: The bottom and top limit of the data range.
+```
