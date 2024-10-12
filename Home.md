@@ -1,5 +1,5 @@
 # Welcome to the Pythistic Wiki!
-### Statistic Data Processing Made with Python
+> Statistic Data Processing Made with Python
 
 Pythistic is a tool for Data Processing, Display, and Transformation that is useful for statistical purposes. It was created because I (aka. brotherzhafif) am lazy about manually calculating statistics for assignments.
 
