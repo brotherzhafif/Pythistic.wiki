@@ -110,7 +110,8 @@ Pythistic automatically calculates the following descriptive statistics:
 ### Processed Frequency Table Data
 
 You can access processed frequency table data through either `FrequencyTable.simple` or `FrequencyTable.grouped`.
-
+<br>
+**Notes : `FrequencyTable.simple` can process String data and `FrequencyTable.grouped` cannot.**
 #### Common Variables for Both Simple and Grouped Frequency Tables
 
 - **classval**: The class values for single and simple frequency tables.
@@ -128,3 +129,4 @@ You can access processed frequency table data through either `FrequencyTable.sim
 - **midpoint**: The midpoint of each class.
 - **ranges**: A combination of `top` and `bottom` showing the frequency range (for grouped data).
 - **limit**: The bottom and top limit of the data range (for grouped data).
+***
