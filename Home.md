@@ -35,6 +35,15 @@ Pythistic is a tool for Data Processing, Display, and Transformation that is use
 
 To use Pythistic, you need to have Python installed. You can install the required libraries using `pip`:
 
+### Installing The Pythistic Library with Pip
+```bash
+pip install pythistic
+```
+
+or
+
+
+### Cloning The Repository
 ```bash
 pip install numpy scipy pandas tabulate matplotlib matplotlib_venn
 ```
