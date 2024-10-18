@@ -1,6 +1,6 @@
-## Classify Module
+## Frequency Table
 
-The **Classify** module is responsible for classifying and analyzing datasets. It provides methods to calculate frequency distributions for both grouped and simple data, ensuring robust statistical analysis. Below are the key features and methods of the module:
+The **Frequency Table** module is responsible for classifying and analyzing datasets. It provides methods to calculate frequency distributions for both grouped and simple data, ensuring robust statistical analysis. Below are the key features and methods of the module:
 
 ### Features
 - **Data Integrity Check:** The constructor checks for mixed data types (numeric and strings) and raises a `ValueError` if found.
