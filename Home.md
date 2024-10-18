@@ -11,9 +11,9 @@ Pythistic is a tool for Data Processing, Display, and Transformation that is use
   - [https://github.com/scipy/scipy](https://github.com/scipy/scipy)
 - **Numpy**
   - [https://github.com/numpy/numpy](https://github.com/numpy/numpy)
-- **Pandas**
+- **Pandas** (Optional)
   - [https://github.com/pandas-dev/pandas](https://github.com/pandas-dev/pandas)
-- **Tabulate**
+- **Tabulate** (Optional)
   - [https://github.com/astanin/python-tabulate](https://github.com/astanin/python-tabulate)
 ---
 
