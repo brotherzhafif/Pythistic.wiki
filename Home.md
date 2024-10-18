@@ -15,20 +15,14 @@ Pythistic is a tool for Data Processing, Display, and Transformation that is use
   - [https://github.com/pandas-dev/pandas](https://github.com/pandas-dev/pandas)
 - **Tabulate**
   - [https://github.com/astanin/python-tabulate](https://github.com/astanin/python-tabulate)
-- **Matplotlib**
-  - [https://github.com/matplotlib/matplotlib](https://github.com/matplotlib/matplotlib)
-- **Matplotlib Venn**
-  - [https://github.com/konstantint/matplotlib-venn](https://github.com/konstantint/matplotlib-venn)
-
 ---
 
 ## Features
 
 - **Descriptive Statistics**: Automatically calculates mean, median, mode, variance, standard deviation, skewness, and kurtosis.
 - **Frequency Table**: Automatically generates a frequency table from a dataset.
-- **Data Visualization**: Use `pandas` and `matplotlib` to create visualizations like histograms and box plots.
-- **Tabulate Integration**: Outputs data in a clean table format using the `tabulate` library.
 - **Data Transformation**: Perform Data Transformation to Normalize Data Distribution
+- **Tabulate Integration**: Outputs data in a clean table format using the `tabulate` library.
 ---
 
 ## Installation
@@ -45,7 +39,7 @@ or
 
 ### Cloning The Repository
 ```bash
-pip install numpy scipy pandas tabulate matplotlib matplotlib_venn
+pip install numpy scipy pandas tabulate
 ```
 
 Once all libraries are installed, you can clone the repository:
