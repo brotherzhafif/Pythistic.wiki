@@ -2,9 +2,9 @@
 
 The `Calculations` module provides a set of static methods for performing various statistical analyses on datasets. The `Describe` class within this module offers methods to calculate essential descriptive statistics, such as mean, variance, standard deviation, skewness, kurtosis, and median.
 
-### Class: Describe
+### Class: Calculate
 
-The `Describe` class contains the following static methods:
+The `Calculate` class contains the following static methods:
 
 #### 1. Mean
 
